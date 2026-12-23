@@ -2,17 +2,16 @@
 
 ## Early Vasopressor Initiation in "Cryptic Shock": A Replication and Extension Using MIMIC-IV
 
-**Status:** Draft v1.0 - Protocol stage (pre-data-access)
+**Status:** v1.1 - Credentialed data access granted; cohort extraction starting
 **Author:** Ramya Sri Jayashanker Chithra
-**Date:** 2026-07-13
-**Repository phase:** Phase 1 - Protocol (see README.md roadmap)
+**Date:** 2026-07-13 (v1.0); updated 2026-12-23 (v1.1)
+**Repository phase:** Phase 2 - Cohort extraction (see README.md roadmap)
 
 ---
 
 ## 0. Project status note
 
-This protocol is being written **before** data access is granted, deliberately - this mirrors how real RWE teams work: the analysis plan is locked in before touching the data, so that decisions aren't influenced by the results. PhysioNet/MIMIC-IV credentialing (CITI training + data use agreement) is in progress as of this date. Once access is granted, Phases 2 onward (cohort extraction, analysis) begin exactly as specified here - no post-hoc changes to eligibility or analysis without an explicitly logged amendment.
-
+This protocol was written **before** data access was granted, deliberately - this mirrors how real RWE teams work: the analysis plan is locked in before touching the data, so that decisions aren't influenced by the results. Version 1.0 was completed on 2026-07-13, before credentialing. As of 2026-12-23, PhysioNet credentialed access has been granted and the MIMIC-IV v3.1 Data Use Agreement signed. Phases 2 onward (cohort extraction, analysis) now begin exactly as specified here - no post-hoc changes to eligibility or analysis without an explicitly logged amendment (Section 8). All amendments are logged before any outcome data are examined.
 ---
 
 ## 1. Background and rationale
@@ -82,10 +81,11 @@ Option (a) is the current lead choice, since it directly answers a limitation th
 ## 5. Data source and access
 
 - **Source:** MIMIC-IV v3.1, PhysioNet (Beth Israel Deaconess Medical Center ICU admissions, 2008–2019).
-- **Access route:** PhysioNet credentialed access - requires CITI "Data or Specimens Only Research" training completion, credentialing review, and signed Data Use Agreement. **Status: in progress as of 2026-07-13.**
-- **Query environment:** Google BigQuery (PhysioNet-hosted MIMIC-IV dataset) for SQL cohort extraction; R for downstream analysis.
-- **Relevant tables (planned):** `icustays`, `admissions`, `patients`, `labevents` (lactate), `chartevents` (MAP/vitals), `inputevents` (vasopressor and crystalloid administration), `diagnoses_icd` (Sepsis-3 supporting diagnoses, comorbidities for CCI).
-
+- **Access route:** PhysioNet credentialed access - CITI "Data or Specimens Only Research" training completed (July 2026), credentialing approved, and MIMIC-IV v3.1 Data Use Agreement signed. **Status: access granted as of 2026-12-23.**
+- **Query environment:** Google BigQuery (PhysioNet-hosted MIMIC-IV dataset, `physionet-data`) for SQL cohort extraction; R for downstream analysis. Only the extracted analytic cohort is exported for analysis; raw data are never stored in this repository.
+- **Relevant tables (planned):** `icustays`, `admissions`, `patients`, `labevents` (lactate), `chartevents` (MAP/vitals), `inputevents` (vasopressor and crystalloid administration), `diagnoses_icd` (supporting diagnoses).
+- **Derived concepts:** Sepsis-3 status, SOFA score, and Charlson Comorbidity Index will be taken from the official MIT-LCP mimic-code derived tables (`mimiciv_derived` on BigQuery) rather than re-implemented, to ensure validated, reproducible definitions.
+- **Data handling:** Per the PhysioNet Data Use Agreement and its responsible-use policy for AI tools, no patient-level data are shared with third-party AI/LLM services; only code and aggregate outputs are shared.
 ---
 
 ## 6. Anticipated limitations
@@ -113,3 +113,4 @@ Option (a) is the current lead choice, since it directly answers a limitation th
 | Date | Change | Reason |
 |---|---|---|
 | 2026-07-13 | Protocol v1.0 created | Initial protocol, pre-data-access |
+| 2026-12-23 | v1.1: Credentialed access granted; MIMIC-IV v3.1 DUA signed; Google BigQuery confirmed as query environment; Sepsis-3, SOFA and Charlson to be taken from mimic-code derived tables; data-handling statement added | Administrative update following data access; no change to study design, eligibility, exposure, outcome, or analysis plan |

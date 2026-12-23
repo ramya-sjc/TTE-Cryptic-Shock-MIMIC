@@ -1,6 +1,6 @@
 # Target Trial Emulation: Vasopressor Timing in Cryptic Shock (MIMIC-IV)
 
-**Status: In Progress - Phase 1 (Protocol complete, PhysioNet credentialing underway)**
+**Status: In Progress - Phase 2 (Credentialed access granted; full cohort extraction starting)**
 
 A real-world evidence (RWE) study replicating and extending a February 2026 published target trial emulation, using ICU electronic health record data (MIMIC-IV) to estimate the causal effect of early vs. delayed vasopressor initiation on 28-day mortality in patients with "Cryptic Shock" (severe tissue hypoperfusion despite normal blood pressure).
 
@@ -20,42 +20,41 @@ This project first **replicates** the design and analysis of a recently publishe
 
 ```
 .
-├── README.md                  # this file
-├── PROTOCOL.md                 # full target trial protocol (7 components + analysis plan)
+├── README.md                        # this file
+├── PROTOCOL.md                      # full target trial protocol (7 components + analysis plan)
+├── TTE_Cryptic_Shock_Project.Rproj  # RStudio project file
 ├── scripts/
-│   └── build_cohort_demo.py    # cohort-extraction prototype, run against the open MIMIC-IV Demo
-├── sql/                        # cohort extraction queries (Phase 2, pending full data access)
-│   └── (to be added)
-├── analysis/                   # R scripts: propensity scores, IPTW, survival analysis (Phase 3-4)
-│   └── (to be added)
-├── report/                     # final rendered report, tables, figures (Phase 6)
-│   └── (to be added)
+│   └── build_cohort_demo.py         # cohort-extraction prototype, run against the open MIMIC-IV Demo
+├── sql/                             # BigQuery cohort extraction queries (Phase 2, in progress)
+├── analysis/
+│   ├── pipeline_demo_broadened.py   # propensity score / IPTW / Cox pipeline demo (Python)
+│   └── pipeline_demo_broadened.R    # same pipeline demo (R)
+├── report/                          # tables and figures (currently demo outputs only)
 └── docs/
-    ├── literature/              # annotated notes on cited papers
-    │   └── (to be added)
-    └── demo_dataset_notes.md    # what the demo prototype validates vs. what's still simplified
+    ├── literature/                  # annotated notes on cited papers
+    └── demo_dataset_notes.md        # what the demo prototype validates vs. what's still simplified
 ```
 
 ---
 
 ## Roadmap
 
-- [x] **Phase 0 — Setup:** PhysioNet account created; CITI "Data or Specimens Only Research" training in progress
-- [x] **Phase 1 — Protocol:** Target trial protocol drafted and version-controlled (`PROTOCOL.md`, v1.0, 2026-07-13)
-- [x] **Phase 2 (prototype) — Cohort extraction logic validated** against the openly-available MIMIC-IV Clinical Database Demo (100 patients, no credentialing required) — see `scripts/build_cohort_demo.py` and `docs/demo_dataset_notes.md`
-- [ ] **Phase 2 (full) — Cohort extraction:** same logic re-run against full MIMIC-IV (BigQuery), pending credentialed access approval
+- [x] **Phase 0 — Setup:** CITI "Data or Specimens Only Research" training completed (July 2026); PhysioNet credentialed access approved; MIMIC-IV v3.1 Data Use Agreement signed
+- [x] **Phase 1 — Protocol:** Target trial protocol drafted and version-controlled (`PROTOCOL.md`, v1.0 2026-07-13; v1.1 2026-12-23)
+- [x] **Phase 2 (prototype) — Pipeline validated** against the openly-available MIMIC-IV Clinical Database Demo (100 patients): cohort extraction logic plus the full propensity score / IPTW / Cox pipeline, in both Python and R - see `scripts/`, `analysis/`, and `docs/demo_dataset_notes.md`
+- [ ] **Phase 2 (full) — Cohort extraction:** SQL cohort-building against full MIMIC-IV v3.1 via Google BigQuery *(in progress)*
 - [ ] **Phase 3 — Trial emulation design:** Strategy assignment, immortal-time-bias handling (cloning/censoring/weighting)
 - [ ] **Phase 4 — Statistical analysis:** IPTW, weighted Cox model, balance diagnostics
 - [ ] **Phase 5 — Sensitivity & extension analysis:** Robustness checks + original negative-control (or alternative) analysis
 - [ ] **Phase 6 — Report & write-up:** Final reproducible report (Quarto/R Markdown → PDF/HTML)
 
-Current blocker: PhysioNet credentialing application still awaiting manual review (appealed to credentialing@physionet.org). Cohort-extraction pipeline is being built and validated now against the open MIMIC-IV Demo so no time is lost waiting.
+Current blocker: none.
 
 ---
 
 ## Data access
 
-This project uses **MIMIC-IV v3.1**, a restricted-access, de-identified ICU database hosted on [PhysioNet](https://physionet.org), requiring individual credentialed access (CITI training + signed Data Use Agreement). Per PhysioNet's data use terms, raw data is never included in this repository - only code, protocol documents, and de-identified/aggregated outputs (tables, figures, summary statistics) will be published once analysis is complete.
+This project uses **MIMIC-IV v3.1**, a restricted-access, de-identified ICU database hosted on [PhysioNet](https://physionet.org). Credentialed access has been granted (CITI training + signed Data Use Agreement), and data is queried in the cloud via Google BigQuery. Per PhysioNet's data use terms, raw data is never included in this repository - only code, protocol documents, and aggregated outputs (tables, figures, summary statistics) are published.
 
 ---
 
